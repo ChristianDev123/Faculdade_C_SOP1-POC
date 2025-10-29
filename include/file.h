@@ -3,7 +3,13 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-void getFileText(char* bufferText, FILE *file);
-void getImageBytes(char *bufferBytes ,FILE* file_image);
-void freeBuffer(char *buffer);
+typedef struct {
+    char typeFile[2];
+    unsigned int qttTotalBytes;
+    unsigned int startContentPointer; 
+} HeaderBMP;
+
+void getFileBytes(char **bufferBytes ,FILE* fileImage);
+void getHeaderBMP(char *bufferBytes, HeaderBMP* headerBMP);
+void freeBuffer(char **buffer);
 #endif

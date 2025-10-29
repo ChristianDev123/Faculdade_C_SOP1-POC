@@ -7,6 +7,7 @@ int main(int qtdArgs, char*args[]){
     FILE *imageFile = fopen(args[2],"rb");
     char *bufferText;
     char *bufferImage;
+    HeaderBMP header;
 
     if(textFile == NULL){
         printf("[ERRO] Falha ao ler arquivo de texto!");
@@ -18,10 +19,12 @@ int main(int qtdArgs, char*args[]){
         return EXIT_FAILURE;
     }
 
-    getFileText(bufferText, textFile);
-    getImageBytes(bufferImage, imageFile);
+    getFileBytes(&bufferText, textFile);
+    getFileBytes(&bufferImage, imageFile);
+    getHeaderBMP(bufferImage, &header);
 
-
+    freeBuffer(&bufferText);
+    freeBuffer(&bufferImage);
     fclose(textFile);
     fclose(imageFile);
     return EXIT_SUCCESS;
