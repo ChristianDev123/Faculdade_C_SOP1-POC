@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "../include/file.h"
+#include "../include/operations.h"
+
 
 int main(int qtdArgs, char*args[]){
     FILE *textFile = fopen(args[1],"r");
@@ -22,6 +24,7 @@ int main(int qtdArgs, char*args[]){
     getFileBytes(&bufferText, textFile);
     getFileBytes(&bufferImage, imageFile);
     getHeaderBMP(bufferImage, &header);
+    steganographyWrite(bufferImage, bufferText, header);
 
     freeBuffer(&bufferText);
     freeBuffer(&bufferImage);
