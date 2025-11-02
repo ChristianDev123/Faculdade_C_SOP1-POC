@@ -1,7 +1,7 @@
 CC = gcc
 CFLAG = -Wall -g
 SRC = source/*c
-ARGS= asset/teste.txt asset/evo_IX.bmp
+ARGS= asset/teste.txt asset/imagem.bmp
 
 run: main
 	./main $(ARGS)

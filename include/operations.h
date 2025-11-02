@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-char* steganographyWrite(char* bufferImage, char *bufferFile1, int qttBytesFile1, HeaderBMP headerBitmap);
-void steganographyRead(char* bufferImage, HeaderBMP headerBitmap);
+void steganographyWrite(char** bufferSteganographedImage, char* bufferImage, char *bufferFile1, int qttBytesFile1, HeaderBMP headerBitmap);
+void steganographyRead(char* bufferImage, HeaderBMP headerBitmap, char**messageBytes);
 
 #endif

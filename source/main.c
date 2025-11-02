@@ -8,10 +8,12 @@ int main(int qtdArgs, char*args[]){
     FILE *textFile = fopen(args[1],"r");
     FILE *imageFile = fopen(args[2],"rb");
     FILE *imageFileOutput = fopen("output.bmp","wb");
+    
     int qttBytesTextFile = 0;
     char *bufferText;
     char *bufferImage;
     char *steganographedImage;
+
     HeaderBMP header;
 
     if(textFile == NULL){
@@ -29,13 +31,17 @@ int main(int qtdArgs, char*args[]){
         return EXIT_FAILURE;
     }
 
-    getMainImageBytes(&bufferText, textFile);
-    getFileBytes(&bufferImage,&qttBytesTextFile, imageFile);
+    getMainImageBytes(&bufferImage, imageFile);
+    getFileBytes(&bufferText,&qttBytesTextFile, textFile);
     getHeaderBMP(bufferImage, &header);
     
-    steganographedImage = steganographyWrite(bufferImage, bufferText, qttBytesTextFile, header);
+    steganographyWrite(&steganographedImage, bufferImage, bufferText, qttBytesTextFile, header);
     fwrite(steganographedImage, 1, header.qttTotalBytes, imageFileOutput);
     
+
+
+
+    freeBuffer(&steganographedImage);
     freeBuffer(&bufferText);
     freeBuffer(&bufferImage);
     fclose(textFile);
