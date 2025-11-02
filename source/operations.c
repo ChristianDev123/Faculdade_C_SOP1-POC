@@ -35,33 +35,24 @@ void steganographyWrite(char** bufferSteganographedImage,char* bufferImage, char
 }
 
 
-void steganographyRead(char* bufferStenographedImage, HeaderBMP headerBitmap, char**messageBytes, int qttMsgBytes){
+void steganographyRead(char* bufferSteganographedImage, HeaderBMP headerBitmap, char**messageBytes, int qttMsgBytes){
     *messageBytes = (char*)malloc(headerBitmap.qttTotalBytes);
     
     int indexImage = headerBitmap.startContentPointer,
         qttBitsF1 = qttMsgBytes * 8,
         indexBit = 0,
         indexFile = 0;
-    
-    unsigned char byteI,bit;
-    
-    while(indexBit < qttBitsF1){
-        
-    }
 
-
+    char byteMsg = 0;
+    
     while(indexBit < qttBitsF1 && indexImage < headerBitmap.qttTotalBytes){
-        byteI = bufferStenographedImage[indexImage];
-        byteI = (byteI & 0xFE); //zerando ultimo bit
-        bit = (bufferFile1[indexFile] >> (indexBit%8)) & 1; // pegando n bit do byte do arquivo 
-        byteI = byteI | bit; // soma de binário para pegar o bit e colocar no ultimo bit do byte da imagem
-        
-        bufferStenographedImage[indexImage] = byteI;
-        
+        byteMsg |= (bufferSteganographedImage[indexImage] & 1) << (indexBit % 8); // pegando o LSB de cada Byte da Imagem e posicionando no byte de output
         indexBit++;
-        if(indexBit % 8 == 0) indexFile++;
+
+        if(indexBit % 8 == 0){
+            (*messageBytes)[indexFile++] = byteMsg;
+            byteMsg = 0;
+        }
         indexImage++;
     }
-    
-    memcpy(*messageBytes, bufferStenographedImage, headerBitmap.qttTotalBytes); //copiando o buffer alterado para o buffer de output
 }
