@@ -1,14 +1,14 @@
 #include "operations.h"
 #include <string.h>
 
-void steganographyWrite(char* bufferImage, char *bufferFile1, HeaderBMP headerBitmap){
+char* steganographyWrite(char* bufferImage, char *bufferFile1, HeaderBMP headerBitmap){
     char response [headerBitmap.qttTotalBytes];
     
     int indexImage = 0,
         lengthBF1 = 0,
         indexBit = 0,
         indexFile = 0,
-        indexInitContentImage = header.startContentPointer-1;
+        indexInitContentImage = headerBitmap.startContentPointer-1;
     
     char byteI, 
         byteBF=bufferFile1[indexFile++], 
@@ -26,4 +26,5 @@ void steganographyWrite(char* bufferImage, char *bufferFile1, HeaderBMP headerBi
             strcat(response, byte);
         }
     }
+    return response;
 }

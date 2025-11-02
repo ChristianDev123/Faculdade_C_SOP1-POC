@@ -9,6 +9,7 @@ int main(int qtdArgs, char*args[]){
     FILE *imageFile = fopen(args[2],"rb");
     char *bufferText;
     char *bufferImage;
+    char *steganographedImage;
     HeaderBMP header;
 
     if(textFile == NULL){
@@ -24,8 +25,8 @@ int main(int qtdArgs, char*args[]){
     getFileBytes(&bufferText, textFile);
     getFileBytes(&bufferImage, imageFile);
     getHeaderBMP(bufferImage, &header);
-    steganographyWrite(bufferImage, bufferText, header);
-
+    steganographedImage = steganographyWrite(bufferImage, bufferText, header);
+    
     freeBuffer(&bufferText);
     freeBuffer(&bufferImage);
     fclose(textFile);
